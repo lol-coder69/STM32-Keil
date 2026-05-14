@@ -17,10 +17,10 @@ void Uart_config()
 	//alternate Function Low Register
 	GPIOA -> AFR[0] &= ~(1U << 11);	
 	GPIOA -> AFR[0] |= (1U << 10);	
-  GPIOA -> AFR[0] |= (1U << 9);
+    GPIOA -> AFR[0] |= (1U << 9);
 	GPIOA -> AFR[0] |= (1U << 8);
 	//Enabling the RCC register 
-  RCC -> APB1ENR |= UART2EN;
+    RCC -> APB1ENR |= UART2EN;
 	USART2 -> BRR = CalculateBaudRate(PERIPHERALCLK, BAUDRATE);
 	USART2 -> CR1 = TRXEN;
 	USART2 -> CR1 |= USARTEN;
